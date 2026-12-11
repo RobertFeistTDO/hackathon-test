@@ -239,29 +239,32 @@
     // The rabbit is a stack of (rotated) ellipses in a unit box, lowest first.
     // It's rasterised to characters at whatever size the left pane is.
     const SHAPES = [
-      { cx: 0.13, cy: 0.70, rx: 0.075, ry: 0.07,  rot: 0,   fill: "tail" },
-      { cx: 0.42, cy: 0.70, rx: 0.30,  ry: 0.22,  rot: 0,   fill: "fur" },
-      { cx: 0.42, cy: 0.915,rx: 0.20,  ry: 0.05,  rot: 0,   fill: "fur" },
-      { cx: 0.60, cy: 0.21, rx: 0.055, ry: 0.18,  rot: -12, fill: "fur" },
-      { cx: 0.60, cy: 0.22, rx: 0.025, ry: 0.13,  rot: -12, fill: "inner" },
-      { cx: 0.75, cy: 0.20, rx: 0.055, ry: 0.18,  rot: 14,  fill: "fur" },
-      { cx: 0.75, cy: 0.21, rx: 0.025, ry: 0.13,  rot: 14,  fill: "inner" },
-      { cx: 0.67, cy: 0.43, rx: 0.18,  ry: 0.145, rot: 0,   fill: "fur" },
-      { cx: 0.70, cy: 0.88, rx: 0.08,  ry: 0.045, rot: 0,   fill: "fur" },
-      { cx: 0.73, cy: 0.395,rx: 0.034, ry: 0.042, rot: 0,   fill: "eye",  noEdge: true },
-      { cx: 0.845,cy: 0.445,rx: 0.018, ry: 0.015, rot: 0,   fill: "nose", noEdge: true },
+      // Chibi proportions: big round head, small round body, short ears
+      { cx: 0.17, cy: 0.78, rx: 0.075, ry: 0.07,  rot: 0,   fill: "tail" },
+      { cx: 0.40, cy: 0.78, rx: 0.25,  ry: 0.17,  rot: 0,   fill: "fur" },               // body
+      { cx: 0.40, cy: 0.935,rx: 0.17,  ry: 0.04,  rot: 0,   fill: "fur" },               // back foot
+      { cx: 0.55, cy: 0.23, rx: 0.07,  ry: 0.13,  rot: -18, fill: "fur" },               // back ear
+      { cx: 0.55, cy: 0.24, rx: 0.035, ry: 0.085, rot: -18, fill: "inner" },
+      { cx: 0.80, cy: 0.26, rx: 0.07,  ry: 0.12,  rot: 40,  fill: "fur" },               // floppy ear
+      { cx: 0.80, cy: 0.27, rx: 0.035, ry: 0.075, rot: 40,  fill: "inner" },
+      { cx: 0.64, cy: 0.50, rx: 0.22,  ry: 0.18,  rot: 0,   fill: "fur" },               // head
+      { cx: 0.56, cy: 0.88, rx: 0.06,  ry: 0.04,  rot: 0,   fill: "fur" },               // paws
+      { cx: 0.68, cy: 0.87, rx: 0.065, ry: 0.042, rot: 0,   fill: "fur" },
+      { cx: 0.70, cy: 0.47, rx: 0.05,  ry: 0.06,  rot: 0,   fill: "eye",   noEdge: true }, // big sparkly eye
+      { cx: 0.755,cy: 0.585,rx: 0.05,  ry: 0.028, rot: 0,   fill: "blush", noEdge: true }, // rosy cheek
+      { cx: 0.845,cy: 0.52, rx: 0.02,  ry: 0.016, rot: 0,   fill: "nose",  noEdge: true },
+      { cx: 0.835,cy: 0.56, rx: 0.025, ry: 0.013, rot: 0,   fill: "mouth", noEdge: true },
     ].map(s => ({ ...s, cos: Math.cos(s.rot * Math.PI / 180), sin: Math.sin(s.rot * Math.PI / 180) }));
 
     const WHISKERS = [
-      [0.80, 0.455, 0.97, 0.41],
-      [0.80, 0.465, 0.98, 0.47],
-      [0.80, 0.475, 0.96, 0.53],
+      [0.86, 0.53, 0.96, 0.505],
+      [0.86, 0.545, 0.965, 0.56],
     ];
 
     // Bounding box of the drawing in unit space
-    const BX0 = 0.05, BX1 = 0.98, BY0 = 0.02, BY1 = 0.97;
+    const BX0 = 0.10, BX1 = 0.97, BY0 = 0.10, BY1 = 0.975;
 
-    const FUR = ".,:;=+*#%@";
+    const FUR = " .,:;-~=+*";
     const TAIL = "@%&8";
     const INNER = ".'`";
     const GRASS = ",.'\"`wvW";
@@ -293,10 +296,10 @@
       const W = cols * cw, H = rows * ch;
 
       // Fit the rabbit into the pane, sitting near the bottom
-      // Fit the drawing; allow up to 20% stretch either way so it fills the pane
+      // Fit the drawing; allow up to 8% stretch either way so it fills the pane
       const fitX = (W * 0.96) / (BX1 - BX0), fitY = (H * 0.96) / (BY1 - BY0);
       const base = Math.min(fitX, fitY);
-      const sX = Math.min(fitX, base * 1.2), sY = Math.min(fitY, base * 1.2);
+      const sX = Math.min(fitX, base * 1.08), sY = Math.min(fitY, base * 1.08);
       const ox = (W - (BX1 - BX0) * sX) / 2 - BX0 * sX;
       const oy = H - BY1 * sY - H * 0.03;
 
@@ -344,8 +347,10 @@
 
           const { v, lx, ly } = ellipseValue(sh, u, w);
           switch (sh.fill) {
-            case "eye":   row[c] = "@"; break;
-            case "nose":  row[c] = "*"; break;
+            case "eye":   row[c] = ((lx + 0.35) ** 2 + (ly + 0.35) ** 2 < 0.09) ? "o" : "@"; break; // shine
+            case "blush": row[c] = "/"; break;
+            case "nose":  row[c] = "v"; break;
+            case "mouth": row[c] = "w"; break;
             case "tail":  row[c] = TAIL[Math.floor(n * TAIL.length)]; break;
             case "inner": row[c] = n < 0.6 ? INNER[Math.floor(hash(r, c) * INNER.length)] : " "; break;
             default: {                                   // fur, shaded light from upper-right
