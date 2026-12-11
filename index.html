@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    :root {
+      --bg: #0a1a4a;
+      --lime: #32ff32;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--lime);
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      gap: 1.5rem;
+    }
+
+    .frame {
+      border: 2px solid var(--lime);
+      padding: 1.25rem 2rem;
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+    }
+
+    /* Wireframe corner markers */
+    .frame::before,
+    .frame::after {
+      content: "+";
+      position: absolute;
+      background: var(--bg);
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .frame::before { top: -0.6em; left: -0.4em; }
+    .frame::after  { bottom: -0.6em; right: -0.4em; }
+
+    header.frame,
+    footer.frame {
+      text-align: center;
+      border-style: dashed;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+    }
+
+    main.frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bubble {
+      border: 2px solid var(--lime);
+      border-radius: 14px;
+      padding: 1rem 2rem;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: bold;
+      position: relative;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 0 8px var(--lime);
+    }
+
+    pre.rabbit {
+      margin: 0;
+      font-size: clamp(0.9rem, 2.6vw, 1.2rem);
+      line-height: 1.15;
+      text-shadow: 0 0 4px var(--lime);
+    }
+
+    hr.wire {
+      width: 100%;
+      border: none;
+      border-top: 2px dashed var(--lime);
+      margin: 1.25rem 0;
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <header class="frame">[ ASCII RABBIT SAYS ]</header>
+
+  <main class="frame">
+    <div class="bubble">Hello World</div>
+<pre class="rabbit" aria-hidden="true">   \
+    \
+     \   (\_/)
+      \  (='.'=)
+         (")_(")</pre>
+    <hr class="wire">
+    <p class="caption">~ a message from a very polite rabbit ~</p>
+  </main>
+
+  <footer class="frame">// END OF TRANSMISSION //</footer>
+</body>
+</html>
