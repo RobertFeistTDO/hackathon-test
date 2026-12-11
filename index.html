@@ -63,6 +63,23 @@
       justify-content: center;
       gap: 2rem;
       padding: 2rem 2rem 6rem;
+      position: relative;
+    }
+    .content > :not(.tree) { position: relative; z-index: 1; }
+
+    /* Translucent ASCII tree behind the content, tinted from the scheme's background */
+    .tree {
+      position: absolute;
+      left: 1.5rem;
+      bottom: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.05;
+      color: color-mix(in srgb, var(--bg) 55%, var(--fg));
+      opacity: 0.45;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
     }
 
     .frame {
@@ -186,6 +203,21 @@
   </section>
 
   <section class="content">
+<pre class="tree" aria-hidden="true">              _.-~~~~-._
+          .-~ @@@ %%% @@ ~-.
+       .-~ %%@@@%%%@@@%%%@@ ~-.
+      ( @@%%%@@@@%%%%@@@@%%%@@ )
+    .-~ %%@@@%%%%@@@@%%%%@@@%% ~-.
+   ( @@@%%%@@@@%%%%@@@@%%%%@@@%%% )
+    ~-. %%@@@%%%%@@@@%%%%@@@%% .-~
+       ( @@%%%@@ \\ || // @@%% )
+        ~-._ %%@@ \\||// @@ _.-~
+             ~~~~-.||||.-~~~~
+                  ||||
+                  ||||
+                  ||||
+                 /||||\
+           ,,.,.//||||\\.,.,,</pre>
     <header class="frame dashed">[ ASCII RABBIT SAYS ]</header>
 
     <main class="frame">
@@ -207,7 +239,7 @@
     const SCHEMES = [
       { name: "Midnight", bg: "#0a1a4a", fg: "#32ff32" },
       { name: "Amber",    bg: "#1a1205", fg: "#ffb000" },
-      { name: "Plum",     bg: "#2a0a3a", fg: "#ff66cc" },
+      { name: "Blossom",  bg: "#d6336c", fg: "#ffffff" },
       { name: "Ocean",    bg: "#002b36", fg: "#7fdbff" },
       { name: "Ember",    bg: "#3a0a0a", fg: "#ffd166" },
       { name: "Paper",    bg: "#f4ecd8", fg: "#2b2b2b" },
